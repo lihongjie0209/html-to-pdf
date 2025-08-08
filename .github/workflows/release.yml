@@ -9,6 +9,9 @@ on:
 env:
   CARGO_TERM_COLOR: always
 
+permissions:
+  contents: write  # 添加显式的写入内容权限
+
 jobs:
   build:
     name: Build ${{ matrix.os }}
