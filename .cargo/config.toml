@@ -1,0 +1,29 @@
+# 交叉编译配置
+
+# Linux (x86_64)
+[target.x86_64-unknown-linux-gnu]
+# linker = "x86_64-linux-gnu-gcc"  # 如果已安装相应的链接器，可以取消注释
+
+# Linux (ARM64)
+[target.aarch64-unknown-linux-gnu]
+# linker = "aarch64-linux-gnu-gcc"  # 如果已安装相应的链接器，可以取消注释
+
+# macOS (x86_64)
+[target.x86_64-apple-darwin]
+# 无需特殊配置，但需要在 macOS 上构建或使用专门的交叉编译工具链
+
+# macOS (ARM64 / M1, M2)
+[target.aarch64-apple-darwin]
+# 无需特殊配置，但需要在 macOS 上构建或使用专门的交叉编译工具链
+
+# Windows (x86_64)
+[target.x86_64-pc-windows-msvc]
+# 默认 Windows 目标，通常不需要特殊配置
+
+# 常用构建目标预设
+[alias]
+build-linux = "build --target x86_64-unknown-linux-gnu"
+build-macos = "build --target x86_64-apple-darwin"
+build-macos-arm = "build --target aarch64-apple-darwin"
+build-windows = "build --target x86_64-pc-windows-msvc"
+build-all = "build --target x86_64-unknown-linux-gnu --target x86_64-apple-darwin --target x86_64-pc-windows-msvc"
